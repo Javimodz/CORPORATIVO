@@ -1,67 +1,71 @@
+/**
+ * FIREBASE-CONFIG.JS - Configuración Central de Firebase, Catálogo y Utilidades
+ */
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 
-export const firebaseConfig = {
-  apiKey: "AIzaSyBWpmrXx2lVToxDykBWmJrA1H0Sw4TN8O4",
-  authDomain: "raspadita-delasuerte.firebaseapp.com",
-  projectId: "raspadita-delasuerte",
-  storageBucket: "raspadita-delasuerte.firebasestorage.app",
-  messagingSenderId: "144755637640",
-  appId: "1:144755637640:web:9cdd16bbcbb23214140e3d"
+const firebaseConfig = {
+  apiKey: "AIzaSyBWqWNrlJB68hApmtsB9-1lGgH_s-F9GSQ",
+  authDomain: "juegos-raspadas23.firebaseapp.com",
+  projectId: "juegos-raspadas23",
+  storageBucket: "juegos-raspadas23.firebasestorage.app",
+  messagingSenderId: "951987686437",
+  appId: "1:951987686437:web:f00a78c02be474831483cc"
 };
 
 export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
 
 export const DEFAULT_GAMES_CATALOG = {
-  raspada: {
-    key: 'raspada',
-    title: 'RASPADITA REAL VIP',
-    shortName: 'Raspadita Real',
-    bet: 2500,
+  "dragon real": {
+    title: "DRAGON REAL",
+    shortName: "DRAGON REAL",
+    musicUrl: "",
     prizes: []
   },
-  '777': {
-    key: '777',
-    title: 'FORTUNA 777 GOLD',
-    shortName: 'Fortuna 777',
-    bet: 2500,
+  "raspa777": {
+    title: "RASPA 777",
+    shortName: "RASPA 777",
+    musicUrl: "",
     prizes: []
   },
-  esmeralda: {
-    key: 'esmeralda',
-    title: 'ESMERALDA VIP CLUB',
-    shortName: 'Esmeralda VIP',
-    bet: 2500,
+  "dragón blue": {
+    title: "DRAGÓN BLUE",
+    shortName: "DRAGÓN BLUE",
+    musicUrl: "",
     prizes: []
   },
-  diamante: {
-    key: 'diamante',
-    title: 'DIAMANTE GOLD ROYALE',
-    shortName: 'Diamante Gold',
-    bet: 2500,
+  "diamond strike": {
+    title: "DIAMOND STRIKE",
+    shortName: "DIAMOND STRIKE",
+    musicUrl: "",
     prizes: []
   }
 };
 
 export function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-export function isSafeMediaUrl(urlStr) {
-  if (!urlStr || typeof urlStr !== 'string') return false;
-  const trimmed = urlStr.trim();
-  if (/^data:image\/(png|jpe?g|webp|gif);base64,[a-zA-Z0-9+/=]+$/i.test(trimmed)) return true;
-  if (/^(https?:\/\/)/i.test(trimmed)) return true;
-  if (/^(\.\/|\.\.\/|[a-zA-Z0-9_-]+\/)[a-zA-Z0-9_./-]+\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(trimmed)) return true;
-  return false;
+export function isSafeMediaUrl(url) {
+  const clean = String(url ?? "").trim();
+  if (!clean) return false;
+  if (clean.startsWith("./") || clean.startsWith("../") || clean.startsWith("/")) return true;
+  try {
+    const parsed = new URL(clean, window.location.origin);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch (_) {
+    return false;
+  }
 }
 
 export function formatGs(amount) {
-  return `${(Number(amount) || 0).toLocaleString('es-PY')} GS`;
+  const num = Number(amount) || 0;
+  return `${num.toLocaleString("es-PY")} `;
 }

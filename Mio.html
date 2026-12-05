@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f8f4eb">
+<title>Panel Administración - Raspa Y Gana</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory-bg: #f8f4eb;
+  --ivory-deep: #ece3d0;
+  --surface-light: rgba(255, 253, 249, 0.98);
+  --ink-main: #181c26;
+  --ink-muted: #5c6475;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--ivory-bg);
+  background-image:
+    radial-gradient(ellipse 85% 45% at 50% -8%, rgba(212, 165, 55, 0.22), transparent 65%),
+    radial-gradient(circle at 88% 85%, rgba(16, 185, 129, 0.11), transparent 50%),
+    linear-gradient(180deg, #fcfaf5 0%, var(--ivory-deep) 100%);
+  min-height: 100dvh;
+  color: var(--ink-main);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-casino {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.04em;
+}
+
+.font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(180deg, #b6811d 0%, #8a5b0a 65%, #5c3b04 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-foil-surface {
+  background: linear-gradient(
+    130deg,
+    #fff7d1 0%,
+    #f3cb59 28%,
+    #d49b27 56%,
+    #fff2be 80%,
+    #a87212 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 2px rgba(124, 82, 11, 0.35),
+    0 2px 8px rgba(124, 82, 11, 0.14);
+}
+
+.surface-panel {
+  background: var(--surface-light);
+  border: 1px solid rgba(185, 140, 42, 0.28);
+  box-shadow:
+    0 16px 32px -16px rgba(42, 32, 12, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.btn-lime-luxury {
+  background: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%);
+  border: 1px solid rgba(167, 243, 208, 0.85);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 8px 18px -4px rgba(5, 150, 105, 0.36);
+  transition: filter 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-lime-luxury:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-lime-luxury:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.admin-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #f5efe2;
+  border-bottom: 1px solid rgba(185, 140, 42, 0.28);
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+}
+
+.admin-nav-tab {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  border: 1px solid rgba(185, 140, 42, 0.32);
+  background: rgba(255, 255, 255, 0.9);
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-nav-tab:hover {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(185, 140, 42, 0.65);
+}
+
+.admin-nav-tab.is-active {
+  background: linear-gradient(130deg, #fff7d1 0%, #f3cb59 35%, #d49b27 75%, #f3cb59 100%);
+  color: #3d2504;
+  border-color: rgba(168, 114, 18, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.admin-game-pill {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  border: 1px solid rgba(185, 140, 42, 0.32);
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-game-pill.is-active {
+  background: linear-gradient(130deg, #fff7d1 0%, #f3cb59 45%, #d49b27 100%);
+  color: #3d2504;
+  border-color: rgba(168, 114, 18, 0.75);
+}
+
+.admin-content-scroll {
+  max-height: calc(100dvh - 108px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-anchor: none;
+  background: #fffdf9;
+}
+
+@keyframes stampPop {
+  0% { transform: scale(0.97); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-stamp {
+  animation: stampPop 0.18s ease-out forwards;
+}
+</style>
+</head>
+<body id="admin-body" class="px-3 sm:px-5 pt-2 sm:pt-3 pb-3 flex flex-col items-center justify-center min-h-dvh">
+
+<!-- TOAST -->
+<div id="toast" class="fixed top-3 left-1/2 -translate-x-1/2 bg-white border border-amber-500/70 text-slate-900 px-4 py-2 rounded-full text-xs font-extrabold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50 flex items-center gap-2 max-w-[90vw]">
+  <span class="w-5 h-5 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0">
+    <i class="fa-solid fa-crown text-amber-800 text-[10px]"></i>
+  </span>
+  <span id="toast-msg" class="truncate">Mensaje</span>
+</div>
+
+<!-- MODAL EDITAR PREMIO -->
+<div id="modal-edit-prize" onclick="if(event.target===this) closeEditPrizeModal()" class="fixed inset-0 bg-slate-950/45 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
+  <div class="w-full max-w-md surface-panel rounded-2xl shadow-2xl overflow-hidden animate-stamp">
+    <div class="px-4 py-3 bg-[#fbf7ed] border-b border-amber-300/70 flex items-center justify-between">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 rounded-lg gold-foil-surface border border-amber-300 flex items-center justify-center text-[#3d2504] shrink-0">
+          <i class="fa-solid fa-pen-to-square text-xs"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-xs sm:text-sm font-black font-casino gold-gradient-text uppercase truncate">Editar Premio</h3>
+          <p id="modal-prize-game-label" class="text-[10px] text-amber-900/80 font-bold truncate"></p>
+        </div>
+      </div>
+      <button type="button" onclick="closeEditPrizeModal()" class="w-7 h-7 rounded-lg bg-white hover:bg-amber-50 text-amber-950 border border-amber-300/80 flex items-center justify-center transition cursor-pointer shrink-0">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+    </div>
+
+    <form onsubmit="handleModalSavePrize(event)" class="p-4 flex flex-col gap-3">
+      <input type="hidden" id="modal-prize-index" value="-1">
+
+      <div class="space-y-1">
+        <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Nombre del Premio</label>
+        <input type="text" id="modal-prize-name" required class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+      </div>
+
+      <div class="space-y-1">
+        <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Valor del Premio (GS)</label>
+        <input type="number" id="modal-prize-amount" required min="0" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-emerald-800 font-black tabular-nums focus:outline-none focus:border-amber-600">
+      </div>
+
+      <div class="space-y-1">
+        <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Emoji, Ícono o Link de Imagen</label>
+        <input type="text" id="modal-prize-val" required class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+      </div>
+
+      <div class="bg-[#fbf7ed] p-2.5 rounded-xl border border-amber-300/75 flex items-center gap-2">
+        <input type="checkbox" id="modal-prize-is-visual" class="w-4 h-4 accent-amber-700 rounded cursor-pointer shrink-0">
+        <label for="modal-prize-is-visual" class="text-[11px] text-slate-800 cursor-pointer select-none leading-snug font-semibold">
+          Premio Visual (solo decorativo, no paga premio)
+        </label>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="submit" class="font-display flex-1 py-2.5 rounded-xl text-xs uppercase tracking-wider btn-lime-luxury">
+          Guardar Cambios
+        </button>
+        <button type="button" onclick="closeEditPrizeModal()" class="font-display px-3.5 py-2.5 rounded-xl font-bold text-slate-700 bg-[#fbf7ed] hover:bg-amber-100 border border-amber-300/80 transition text-xs cursor-pointer">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 1. LOGIN ADMIN CENTRADO Y PROFESIONAL -->
+<div id="view-login" class="w-full max-w-sm surface-panel rounded-3xl p-6 sm:p-7 flex flex-col gap-5 animate-stamp">
+  <div class="flex flex-col items-center text-center">
+    <div class="relative inline-flex items-center justify-center mb-3.5">
+      <div class="w-16 h-16 rounded-2xl bg-white border border-amber-400/75 p-1 flex items-center justify-center overflow-hidden shadow-sm">
+        <img src="logo.png" alt="Raspadita De La Suerte" class="w-full h-full object-cover rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="hidden w-full h-full rounded-xl bg-amber-100 items-center justify-center">
+          <i class="fa-solid fa-user-shield text-2xl gold-gradient-text"></i>
+        </div>
+      </div>
+      <span class="absolute -bottom-2 gold-foil-surface text-[#3d2504] font-display text-[8px] font-black px-2.5 py-0.5 rounded-full shadow uppercase tracking-widest border border-amber-200 whitespace-nowrap">
+        ADMINISTRACIÓN
+      </span>
+    </div>
+
+    <h1 class="text-base sm:text-lg font-black font-casino gold-gradient-text uppercase">
+      RASPADITA DE LA SUERTE
+    </h1>
+    <p class="font-display text-[10px] text-slate-500 font-bold mt-1 uppercase tracking-wider">
+      Acceso al Panel de Control
+    </p>
+  </div>
+
+  <form onsubmit="handleAdminLogin(event)" class="flex flex-col gap-3.5">
+    <div class="space-y-1.5">
+      <label for="admin-pass" class="font-display block text-[10px] font-extrabold text-amber-950 uppercase tracking-wider">
+        Clave de Acceso
+      </label>
+      <div class="relative flex items-center">
+        <i class="fa-solid fa-shield-halved absolute left-3.5 text-amber-800 text-xs pointer-events-none"></i>
+        <input type="password" id="admin-pass" autocomplete="current-password" required placeholder="Ingresá tu clave..." class="w-full bg-white border border-amber-300/85 rounded-xl py-2.5 pl-9 pr-10 text-xs text-slate-900 font-semibold focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-400/20 transition">
+        <button type="button" onclick="togglePasswordVisibility('admin-pass')" aria-label="Mostrar o ocultar clave" class="absolute right-2.5 w-7 h-7 rounded-lg text-amber-800 hover:bg-amber-50 flex items-center justify-center transition cursor-pointer">
+          <i id="icon-admin-pass" class="fa-solid fa-eye text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <button id="admin-login-btn" type="submit" class="font-display w-full mt-1 py-3 rounded-xl text-xs uppercase tracking-wider btn-lime-luxury flex items-center justify-center gap-2">
+      <i class="fa-solid fa-right-to-bracket"></i>
+      <span id="admin-login-btn-text">Iniciar Sesión</span>
+    </button>
+  </form>
+</div>
+
+<!-- 2. DASHBOARD ADMIN -->
+<div id="view-dashboard" class="w-full max-w-6xl surface-panel rounded-2xl overflow-hidden hidden flex-col self-start animate-stamp">
+  <div class="px-3.5 sm:px-5 py-2.5 bg-[#fbf7ed] flex justify-between items-center border-b border-amber-300/75 gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl gold-foil-surface border border-amber-300 flex items-center justify-center text-[#3d2504] shrink-0 shadow-sm">
+        <i class="fa-solid fa-crown text-sm"></i>
+      </div>
+      <div class="min-w-0">
+        <h2 class="text-xs sm:text-sm font-black font-casino gold-gradient-text uppercase truncate">ADMINISTRACIÓN • RASPADITA DE LA SUERTE</h2>
+        <span id="admin-card-price-banner" class="font-display text-[10px] text-amber-900/85 font-bold block tabular-nums truncate"></span>
+      </div>
+    </div>
+    <button type="button" onclick="adminLogout()" class="font-display bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] px-3 h-8 rounded-xl border border-rose-200 transition flex items-center gap-1.5 font-extrabold cursor-pointer shrink-0 whitespace-nowrap">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span>Salir</span>
+    </button>
+  </div>
+
+  <!-- NAVEGACIÓN FIJA -->
+  <nav class="admin-nav-bar" aria-label="Secciones de configuración">
+    <button type="button" onclick="switchTab('quick-charge')" id="tab-quick-charge" class="admin-nav-tab is-active">
+      <i class="fa-solid fa-ticket text-xs"></i>
+      <span>Cartones y Canjes</span>
+    </button>
+    <button type="button" onclick="switchTab('users')" id="tab-users" class="admin-nav-tab">
+      <i class="fa-solid fa-users text-xs"></i>
+      <span>Clientes</span>
+    </button>
+    <button type="button" onclick="switchTab('agents')" id="tab-agents" class="admin-nav-tab">
+      <i class="fa-solid fa-user-tie text-xs"></i>
+      <span>Agentes</span>
+    </button>
+    <button type="button" onclick="switchTab('withdrawals')" id="tab-withdrawals" class="admin-nav-tab">
+      <i class="fa-solid fa-money-bill-transfer text-xs"></i>
+      <span>Retiros</span>
+    </button>
+    <button type="button" onclick="switchTab('history-tickets')" id="tab-history-tickets" class="admin-nav-tab">
+      <i class="fa-solid fa-clock-rotate-left text-xs"></i>
+      <span>Historial</span>
+    </button>
+    <button type="button" onclick="switchTab('prizes')" id="tab-prizes" class="admin-nav-tab">
+      <i class="fa-solid fa-trophy text-xs"></i>
+      <span>Premios y Apuesta</span>
+    </button>
+    <button type="button" onclick="switchTab('custom-card')" id="tab-custom-card" class="admin-nav-tab">
+      <i class="fa-solid fa-sliders text-xs"></i>
+      <span>Cartón y RTP</span>
+    </button>
+  </nav>
+
+  <div id="admin-scroll-area" class="admin-content-scroll p-3 sm:p-4 flex-1 flex flex-col gap-3.5">
+
+    <!-- 1. CARTONES Y CANJES -->
+    <section id="section-quick-charge" class="flex flex-col gap-3.5">
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-amber-200/90">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl gold-foil-surface border border-amber-300 flex items-center justify-center text-[#3d2504] shrink-0">
+              <i class="fa-solid fa-ticket text-xs"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display text-xs sm:text-sm font-black text-slate-900 uppercase">Cargar Cartones o Canjear Premios por Cartones</h3>
+              <p id="charge-carton-rate-hint" class="text-[11px] text-slate-600 tabular-nums"></p>
+            </div>
+          </div>
+          <span id="charge-carton-pill" class="font-display text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full tabular-nums whitespace-nowrap"></span>
+        </div>
+
+        <form onsubmit="handleDirectTicketCharge(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-start">
+          <div class="space-y-1 sm:col-span-2 relative">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Buscar Cliente o Agente</label>
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-amber-800 text-xs"></i>
+              <input type="text" id="charge-user-search" autocomplete="off" required placeholder="Escribí nombre o usuario..." oninput="searchUsersForCharge(this.value)" class="w-full bg-white border border-amber-300/85 rounded-xl py-2 pl-8 pr-3 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+            </div>
+            <div id="charge-search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-amber-300 rounded-xl shadow-2xl z-20 max-h-48 overflow-y-auto divide-y divide-amber-100"></div>
+            <span id="charge-user-info" class="text-[10px] text-slate-600 block font-semibold mt-1 tabular-nums">Seleccioná un usuario de la lista.</span>
+          </div>
+
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Operación</label>
+            <select id="charge-type-select" onchange="updateChargeFormHelper()" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 font-bold focus:outline-none focus:border-amber-600">
+              <option value="carton_add">Cargar Cartones (+)</option>
+              <option value="carton_remove">Quitar Cartones (-)</option>
+              <option value="canje_saldo">Canjear Saldo de Premios a Cartones</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label id="charge-qty-label" class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Cantidad de Cartones</label>
+            <input type="number" id="charge-tickets-count" min="1" step="1" required value="1" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 font-black tabular-nums focus:outline-none focus:border-amber-600">
+          </div>
+
+          <div class="sm:col-span-4">
+            <button type="submit" class="font-display w-full py-2.5 rounded-xl text-xs uppercase tracking-wider btn-lime-luxury flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-circle"></i>
+              <span id="charge-submit-label">Acreditar Cartones</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. CLIENTES -->
+    <section id="section-users" class="hidden flex-col gap-3.5">
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-amber-200">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-user-plus text-emerald-700 text-xs"></i>
+            <h3 class="font-display text-xs font-black text-slate-900 uppercase">Crear Nuevo Cliente</h3>
+          </div>
+          <span class="font-display text-[10px] bg-emerald-50 text-emerald-800 font-black px-2.5 py-0.5 rounded-full border border-emerald-300 whitespace-nowrap">Clientes</span>
+        </div>
+
+        <form onsubmit="handleCreateUserRole(event, 'client')" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Nombre Completo</label>
+            <input type="text" id="new-client-name" required placeholder="Nombre y Apellido" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+          </div>
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Usuario</label>
+            <input type="text" id="new-client-username" required placeholder="usuario" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+          </div>
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Contraseña</label>
+            <input type="password" id="new-client-pass" required placeholder="••••••••" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+          </div>
+          <div class="sm:col-span-3 pt-0.5">
+            <button type="submit" class="font-display w-full py-2.5 rounded-xl text-xs uppercase tracking-wider btn-lime-luxury flex items-center justify-center gap-2">
+              <i class="fa-solid fa-user-check"></i> Registrar Cliente
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-2.5 pb-2 border-b border-amber-200 gap-2">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-users text-amber-800 text-xs"></i>
+            <h3 class="font-display text-xs font-black text-slate-900 uppercase">Clientes Registrados</h3>
+          </div>
+          <div class="w-full sm:w-72 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2 text-amber-800 text-xs"></i>
+            <input type="text" id="client-search-filter" placeholder="Buscar cliente..." oninput="renderUsersTable()" class="w-full bg-white border border-amber-300/85 rounded-xl py-1.5 pl-8 pr-3 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+          </div>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto rounded-xl border border-amber-200 bg-white">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-[#fbf7ed] text-amber-950 uppercase text-[10px] font-black border-b border-amber-200">
+              <tr>
+                <th class="p-2.5">ID / Nombre</th>
+                <th class="p-2.5">Usuario / Contraseña</th>
+                <th class="p-2.5">Premios (GS)</th>
+                <th class="p-2.5">Cartones</th>
+                <th class="p-2.5 text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="table-users-body" class="divide-y divide-amber-100"></tbody>
+          </table>
+        </div>
+
+        <div id="cards-users-body" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 md:hidden"></div>
+      </div>
+    </section>
+
+    <!-- 3. AGENTES -->
+    <section id="section-agents" class="hidden flex-col gap-3.5">
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-amber-200">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-user-tie text-amber-800 text-xs"></i>
+            <h3 class="font-display text-xs font-black text-slate-900 uppercase">Crear Nuevo Agente</h3>
+          </div>
+          <span class="font-display text-[10px] bg-amber-100 text-amber-900 font-black px-2.5 py-0.5 rounded-full border border-amber-300 whitespace-nowrap">Agentes</span>
+        </div>
+
+        <form onsubmit="handleCreateUserRole(event, 'agent')" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Nombre Completo</label>
+            <input type="text" id="new-agent-name" required placeholder="Nombre y Apellido" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+          </div>
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Usuario</label>
+            <input type="text" id="new-agent-username" required placeholder="agente" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+          </div>
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Contraseña</label>
+            <input type="password" id="new-agent-pass" required placeholder="••••••••" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+          </div>
+          <div class="sm:col-span-3 pt-0.5">
+            <button type="submit" class="font-display w-full py-2.5 rounded-xl text-xs uppercase tracking-wider btn-lime-luxury flex items-center justify-center gap-2">
+              <i class="fa-solid fa-user-tie"></i> Registrar Agente
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex items-center gap-2 mb-2.5 pb-2 border-b border-amber-200">
+          <i class="fa-solid fa-sitemap text-amber-800 text-xs"></i>
+          <h3 class="font-display text-xs font-black text-slate-900 uppercase">Agentes Registrados</h3>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto rounded-xl border border-amber-200 bg-white">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-[#fbf7ed] text-amber-950 uppercase text-[10px] font-black border-b border-amber-200">
+              <tr>
+                <th class="p-2.5">Agente</th>
+                <th class="p-2.5">Usuario / Contraseña</th>
+                <th class="p-2.5">Premios (GS)</th>
+                <th class="p-2.5">Cartones</th>
+                <th class="p-2.5 text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="table-agents-body" class="divide-y divide-amber-100"></tbody>
+          </table>
+        </div>
+
+        <div id="cards-agents-body" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 md:hidden"></div>
+      </div>
+    </section>
+
+    <!-- 4. RETIROS -->
+    <section id="section-withdrawals" class="hidden flex-col gap-3.5">
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex items-center gap-2 mb-2.5 pb-2 border-b border-amber-200">
+          <i class="fa-solid fa-hand-holding-dollar text-emerald-700 text-xs"></i>
+          <h3 class="font-display text-xs font-black text-slate-900 uppercase">Retirar Premio en Efectivo / Giro</h3>
+        </div>
+
+        <form onsubmit="handleAdminDirectWithdrawal(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-start">
+          <div class="space-y-1 relative">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Buscar Usuario</label>
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-amber-800 text-xs"></i>
+              <input type="text" id="w-input-user-search" autocomplete="off" required placeholder="Nombre o usuario..." oninput="searchUsersForWithdrawal(this.value)" class="w-full bg-white border border-amber-300/85 rounded-xl py-2 pl-8 pr-3 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+            </div>
+            <div id="w-search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-amber-300 rounded-xl shadow-2xl z-20 max-h-48 overflow-y-auto divide-y divide-amber-100"></div>
+            <span id="user-balance-preview" class="text-[10px] text-emerald-800 block font-bold mt-1 tabular-nums">Premios disponibles: 0 GS</span>
+          </div>
+
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Monto a Retirar (GS)</label>
+            <input type="number" id="w-input-amount" min="1" required placeholder="50000" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 font-bold tabular-nums focus:outline-none focus:border-amber-600">
+          </div>
+
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Método / Datos</label>
+            <input type="text" id="w-input-details" required placeholder="Ej: Giro / Transferencia" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+          </div>
+
+          <div class="sm:col-span-3 pt-0.5">
+            <button type="submit" class="font-display w-full py-2.5 rounded-xl text-xs uppercase tracking-wider btn-lime-luxury">
+              Procesar Retiro de Premio
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex items-center gap-2 mb-2.5 pb-2 border-b border-amber-200">
+          <i class="fa-solid fa-list text-amber-800 text-xs"></i>
+          <h3 class="font-display text-xs font-black text-slate-900 uppercase">Historial de Retiros</h3>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto rounded-xl border border-amber-200 bg-white">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-[#fbf7ed] text-amber-950 uppercase text-[10px] font-black border-b border-amber-200">
+              <tr>
+                <th class="p-2.5">Usuario / Fecha</th>
+                <th class="p-2.5">Monto</th>
+                <th class="p-2.5">Detalles</th>
+                <th class="p-2.5">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="table-withdrawals-body" class="divide-y divide-amber-100"></tbody>
+          </table>
+        </div>
+
+        <div id="cards-withdrawals-body" class="grid grid-cols-1 gap-2.5 md:hidden"></div>
+      </div>
+    </section>
+
+    <!-- 5. HISTORIAL -->
+    <section id="section-history-tickets" class="hidden flex-col gap-3.5">
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 mb-3 pb-2 border-b border-amber-200">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-amber-800 text-xs"></i>
+            <h3 class="font-display text-xs font-black text-slate-900 uppercase">Historial de Cartones y Canjes</h3>
+          </div>
+          <input type="text" id="ticket-log-search" placeholder="Filtrar usuario..." oninput="renderTicketsHistoryTable()" class="w-full sm:w-72 bg-white border border-amber-300/85 rounded-xl py-1.5 px-3 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+        </div>
+
+        <div class="hidden md:block overflow-x-auto rounded-xl border border-amber-200 bg-white">
+          <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-[#fbf7ed] text-amber-950 uppercase text-[10px] font-black border-b border-amber-200">
+              <tr>
+                <th class="p-2.5">Responsable</th>
+                <th class="p-2.5">Usuario</th>
+                <th class="p-2.5">Tipo</th>
+                <th class="p-2.5">Detalle</th>
+                <th class="p-2.5">Fecha</th>
+              </tr>
+            </thead>
+            <tbody id="table-ticket-logs-body" class="divide-y divide-amber-100"></tbody>
+          </table>
+        </div>
+
+        <div id="cards-ticket-logs-body" class="grid grid-cols-1 gap-2.5 md:hidden"></div>
+      </div>
+    </section>
+
+    <!-- 6. PREMIOS Y APUESTA -->
+    <section id="section-prizes" class="hidden flex-col gap-3.5">
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-amber-200">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-trophy text-amber-800 text-xs"></i>
+            <h3 class="font-display text-xs font-black text-slate-900 uppercase">Monto de Cartón y Premios por Juego</h3>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto max-w-full" id="admin-prize-game-tabs"></div>
+        </div>
+
+        <div class="bg-white p-3 rounded-xl border border-amber-300/80 mb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+          <div class="flex-1 space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-emerald-800 uppercase">Monto de 1 Cartón en Este Juego (GS)</label>
+            <input type="number" id="game-bet-amount" min="100" step="100" class="w-full bg-[#fbf7ed] border border-amber-300/85 rounded-xl p-2 text-xs text-emerald-900 font-black tabular-nums focus:outline-none focus:border-amber-600">
+          </div>
+          <button type="button" onclick="handleSaveGameBet()" class="font-display px-4 h-9 rounded-xl text-xs uppercase tracking-wider btn-lime-luxury shrink-0 whitespace-nowrap">
+            Guardar Monto
+          </button>
+        </div>
+
+        <form onsubmit="handleSavePrize(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Nombre del Premio</label>
+            <input type="text" id="prize-name" required placeholder="Nombre del premio" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+          </div>
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Valor del Premio (GS)</label>
+            <input type="number" id="prize-amount" required min="0" placeholder="0" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 font-bold tabular-nums focus:outline-none focus:border-amber-600">
+          </div>
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Emoji, Ícono o Link de Imagen</label>
+            <input type="text" id="prize-val" required placeholder="Emoji, fa-... o URL" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-600">
+          </div>
+
+          <div class="sm:col-span-3 bg-white p-2.5 rounded-xl border border-amber-300/80 flex items-center gap-2">
+            <input type="checkbox" id="prize-is-visual" class="w-4 h-4 accent-amber-700 rounded cursor-pointer shrink-0">
+            <label for="prize-is-visual" class="text-xs text-slate-800 cursor-pointer select-none font-semibold">
+              Premio Visual (solo decorativo, no paga premio)
+            </label>
+          </div>
+
+          <div class="sm:col-span-3 flex gap-2 pt-0.5">
+            <button type="submit" class="font-display flex-1 py-2.5 rounded-xl text-xs uppercase tracking-wider btn-lime-luxury">Agregar Premio</button>
+            <button type="button" onclick="resetPrizeForm()" class="font-display px-4 py-2.5 rounded-xl font-bold text-slate-700 bg-white hover:bg-amber-50 border border-amber-300/80 transition text-xs cursor-pointer shrink-0">Limpiar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-amber-200">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-gem text-amber-800 text-xs"></i>
+            <h3 class="font-display text-xs font-black text-slate-900 uppercase">Premios Configurados</h3>
+          </div>
+          <span class="text-[10px] text-amber-900 font-bold">Tocá un premio para editarlo</span>
+        </div>
+        <div id="prizes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 7. CARTÓN Y RTP -->
+    <section id="section-custom-card" class="hidden flex-col gap-3.5">
+      <div class="bg-[#fbf7ed] p-3.5 sm:p-4 rounded-2xl border border-amber-300/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-amber-200">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-amber-800 text-xs"></i>
+            <h3 class="font-display text-xs font-black text-slate-900 uppercase">Configuración de Cartón y RTP</h3>
+          </div>
+          <span id="rtp-effective-summary" class="font-display text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full tabular-nums whitespace-nowrap">
+            RTP Global: 85% • Promedio Juegos: 85%
+          </span>
+        </div>
+
+        <form onsubmit="handleSaveCardConfig(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Valor de 1 Cartón (GS)</label>
+            <input type="number" id="cfg-price" required min="100" step="100" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-emerald-900 font-black tabular-nums focus:outline-none focus:border-amber-600">
+          </div>
+
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">RTP Objetivo Global (%)</label>
+            <input type="number" id="cfg-win-rate" min="20" max="99" step="0.5" required oninput="recalculateRtpPreview()" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 font-black tabular-nums focus:outline-none focus:border-amber-600">
+          </div>
+
+          <div class="space-y-1">
+            <label class="font-display block text-[10px] font-extrabold text-amber-950 uppercase">Modo de Ritmo</label>
+            <select id="cfg-rtp-mode" class="w-full bg-white border border-amber-300/85 rounded-xl p-2 text-xs text-slate-900 font-bold focus:outline-none focus:border-amber-600">
+              <option value="retention">Retención de Jugadores</option>
+              <option value="balanced">Balanceado</option>
+              <option value="jackpot">Jackpot / Alto Riesgo</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-3 bg-white p-3 rounded-xl border border-amber-300/80 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-[10px] font-black text-amber-950 uppercase">RTP (%) y Multiplicador por Juego</span>
+              <span class="text-[10px] text-slate-500 font-semibold">Multiplicador: 0.25x a 2.50x</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="rtp-weights-grid"></div>
+          </div>
+
+          <div class="sm:col-span-3 pt-0.5">
+            <button type="submit" class="font-display w-full py-2.5 rounded-xl text-xs uppercase tracking-wider btn-lime-luxury">
+              Guardar Configuración de Cartón y RTP
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script type="module">
+  import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+  import { db, DEFAULT_GAMES_CATALOG, escapeHtml, isSafeMediaUrl, formatGs } from "./firebase-config.js";
+
+  const GAME_KEYS = Object.keys(DEFAULT_GAMES_CATALOG);
+  const RTP_MODES = ["retention", "balanced", "jackpot"];
+  const TAB_KEYS = ["quick-charge", "users", "agents", "withdrawals", "history-tickets", "prizes", "custom-card"];
+
+  let globalData = {};
+  let usersDB = {};
+  let withdrawalsDB = [];
+  let ticketLogsDB = [];
+  let prizesDB = [];
+  let cardConfigDB = {};
+  let gamesConfigDB = cloneDefaultGames();
+  let rtpConfigDB = createDefaultRtpConfig();
+  let activePrizeGameKey = GAME_KEYS[0];
+
+  window.selectedChargeUserKey = "";
+  window.selectedWithdrawalUserKey = "";
+
+  function cloneDefaultGames() {
+    return JSON.parse(JSON.stringify(DEFAULT_GAMES_CATALOG));
+  }
+
+  function createDefaultRtpConfig(targetRtp = 85) {
+    const gameWeights = {};
+    GAME_KEYS.forEach((k) => { gameWeights[k] = 1; });
+    return { targetRtp: clampRtp(targetRtp), mode: "retention", gameWeights };
+  }
+
+  function clampRtp(val) {
+    const n = Number(val);
+    if (Number.isNaN(n)) return 85;
+    return Math.max(20, Math.min(99, Math.round(n * 10) / 10));
+  }
+
+  function clampWeight(val) {
+    const n = Number(val);
+    if (Number.isNaN(n)) return 1;
+    return Math.max(0.25, Math.min(2.5, Math.round(n * 100) / 100));
+  }
+
+  function weightToGameRtp(baseRtp, weight) {
+    return Math.max(5, Math.min(99.5, Math.round(clampRtp(baseRtp) * clampWeight(weight) * 10) / 10));
+  }
+
+  function gameRtpToWeight(gameRtp, baseRtp) {
+    const safeBase = Math.max(20, clampRtp(baseRtp));
+    return clampWeight(Number(gameRtp) / safeBase);
+  }
+
+  function normalizeRtpConfig(rawRtp, fallbackRtp = 85) {
+    const src = rawRtp && typeof rawRtp === "object" ? rawRtp : {};
+    const weights = src.gameWeights && typeof src.gameWeights === "object" ? src.gameWeights : {};
+    const mode = RTP_MODES.includes(String(src.mode || "").toLowerCase())
+      ? String(src.mode).toLowerCase()
+      : "retention";
+    const nextWeights = {};
+    GAME_KEYS.forEach((k) => {
+      nextWeights[k] = clampWeight(weights[k] ?? 1);
+    });
+    return {
+      targetRtp: clampRtp(src.targetRtp ?? src.rtp ?? fallbackRtp),
+      mode,
+      gameWeights: nextWeights
+    };
+  }
+
+  function mergeGamesMap(rawGames) {
+    const next = cloneDefaultGames();
+    if (!rawGames || typeof rawGames !== "object") return next;
+    GAME_KEYS.forEach((k) => {
+      const item = rawGames[k];
+      if (item && typeof item === "object") {
+        next[k] = {
+          ...next[k],
+          ...item,
+          bet: Math.max(0, Number(item.bet ?? next[k].bet) || 0),
+          prizes: Array.isArray(item.prizes) ? item.prizes : []
+        };
+      }
+    });
+    return next;
+  }
+
+  function getCartonPriceGs() {
+    const firstKey = GAME_KEYS[0];
+    const fromGame = Number(gamesConfigDB[firstKey]?.bet) || 0;
+    const fromCard = Number(cardConfigDB?.price ?? cardConfigDB?.cardValueGs) || 0;
+    return Math.max(100, fromGame || fromCard || 2500);
+  }
+
+  function getActiveGame() {
+    return gamesConfigDB[activePrizeGameKey] || DEFAULT_GAMES_CATALOG[activePrizeGameKey];
+  }
+
+  function renderPrizePreviewHtml(prize) {
+    const val = String(prize?.val || "").trim();
+    if (isSafeMediaUrl(val)) {
+      return `<img src="${escapeHtml(val)}" alt="${escapeHtml(prize.name || "")}" class="w-10 h-10 rounded-xl object-contain bg-white border border-amber-300/80 p-0.5 shrink-0" onerror="this.style.display='none'">`;
+    }
+    if (/^fa-[a-z0-9-]+$/i.test(val)) {
+      const cls = val.startsWith("fa-") ? val : `fa-${val}`;
+      return `<div class="w-10 h-10 rounded-xl bg-white border border-amber-300/80 flex items-center justify-center text-amber-800 text-base shrink-0"><i class="fa-solid ${escapeHtml(cls)}"></i></div>`;
+    }
+    return `<div class="w-10 h-10 rounded-xl bg-white border border-amber-300/80 flex items-center justify-center text-xl shrink-0">${escapeHtml(val)}</div>`;
+  }
+
+  function nowFormatted() {
+    const d = new Date();
+    return `${d.toLocaleDateString("es-PY", { day: "2-digit", month: "2-digit", year: "numeric" })} ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+  }
+
+  function updateCartonBanners() {
+    const price = getCartonPriceGs();
+    const banner = document.getElementById("admin-card-price-banner");
+    const hint = document.getElementById("charge-carton-rate-hint");
+    const pill = document.getElementById("charge-carton-pill");
+    if (banner) banner.textContent = `Valor de 1 Cartón: ${formatGs(price)} • RTP Global: ${rtpConfigDB.targetRtp}%`;
+    if (hint) hint.textContent = `1 cartón equivale a ${formatGs(price)}. En canje se descuenta el saldo de premios según el monto por cartón.`;
+    if (pill) pill.textContent = `1 CARTÓN = ${formatGs(price)}`;
+  }
+
+  async function initDB() {
+    try {
+      const docRef = doc(db, "sistema", "datos_globales");
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        globalData = docSnap.data() || {};
+        usersDB = globalData.users && typeof globalData.users === "object" ? globalData.users : {};
+        withdrawalsDB = Array.isArray(globalData.withdrawals) ? globalData.withdrawals : [];
+        ticketLogsDB = Array.isArray(globalData.ticketLogs) ? globalData.ticketLogs : [];
+        prizesDB = Array.isArray(globalData.prizes) ? globalData.prizes : [];
+        cardConfigDB = globalData.cardConfig && typeof globalData.cardConfig === "object" ? globalData.cardConfig : {};
+        gamesConfigDB = mergeGamesMap(globalData.gamesConfig || cardConfigDB.games);
+        rtpConfigDB = normalizeRtpConfig(
+          globalData.rtpConfig || cardConfigDB.rtpConfig,
+          cardConfigDB.winRate ?? globalData.globalWinRate ?? 85
+        );
+      }
+    } catch (e) {
+      console.error("Error al conectar con Firebase:", e);
+      showToast("Error al conectar con Firebase", "error");
+    } finally {
+      updateCartonBanners();
+    }
+  }
+
+  async function saveToCloud() {
+    try {
+      const cleanRtp = normalizeRtpConfig(rtpConfigDB, rtpConfigDB.targetRtp);
+      const cartonPrice = getCartonPriceGs();
+      rtpConfigDB = cleanRtp;
+      cardConfigDB = {
+        ...cardConfigDB,
+        price: cartonPrice,
+        cardValueGs: cartonPrice,
+        winRate: cleanRtp.targetRtp,
+        rtpConfig: cleanRtp,
+        games: gamesConfigDB
+      };
+
+      const docRef = doc(db, "sistema", "datos_globales");
+      await setDoc(docRef, {
+        ...globalData,
+        users: usersDB,
+        withdrawals: withdrawalsDB,
+        ticketLogs: ticketLogsDB,
+        prizes: prizesDB,
+        cardConfig: cardConfigDB,
+        gamesConfig: gamesConfigDB,
+        rtpConfig: cleanRtp,
+        globalWinRate: cleanRtp.targetRtp
+      }, { merge: true });
+
+      localStorage.setItem("casino_global_prob", String(cleanRtp.targetRtp));
+      localStorage.setItem("casino_rtp_config", JSON.stringify(cleanRtp));
+      localStorage.setItem("casino_games_config", JSON.stringify(gamesConfigDB));
+      updateCartonBanners();
+    } catch (e) {
+      console.error("Error al guardar en Firebase:", e);
+      showToast("Error al guardar en Firebase", "error");
+    }
+  }
+
+  function applyBodyAlignment(isDashboard) {
+    const bodyEl = document.getElementById("admin-body");
+    if (!bodyEl) return;
+    bodyEl.classList.toggle("justify-start", isDashboard);
+    bodyEl.classList.toggle("justify-center", !isDashboard);
+  }
+
+  window.handleAdminLogin = async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById("admin-login-btn");
+    const btnText = document.getElementById("admin-login-btn-text");
+    const passEl = document.getElementById("admin-pass");
+    const passInput = (passEl?.value || "").trim().toLowerCase();
+
+    if (!passInput) {
+      showToast("Ingresá la clave de acceso", "error");
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    if (btnText) btnText.textContent = "Verificando...";
+
+    try {
+      await initDB();
+      if (passInput === "2003") {
+        sessionStorage.setItem("admin_logged", "true");
+        if (passEl) passEl.value = "";
+        showDashboard();
+      } else {
+        showToast("Clave de acceso incorrecta", "error");
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+      if (btnText) btnText.textContent = "Iniciar Sesión";
+    }
+  };
+
+  window.adminLogout = function() {
+    sessionStorage.removeItem("admin_logged");
+    const passEl = document.getElementById("admin-pass");
+    if (passEl) passEl.value = "";
+    document.getElementById("view-dashboard").classList.add("hidden");
+    document.getElementById("view-dashboard").classList.remove("flex");
+    document.getElementById("view-login").classList.remove("hidden");
+    applyBodyAlignment(false);
+  };
+
+  async function checkAdminAuth() {
+    await initDB();
+    if (sessionStorage.getItem("admin_logged") === "true") {
+      showDashboard();
+    } else {
+      applyBodyAlignment(false);
+    }
+  }
+
+  function showDashboard() {
+    applyBodyAlignment(true);
+    document.getElementById("view-login").classList.add("hidden");
+    document.getElementById("view-dashboard").classList.remove("hidden");
+    document.getElementById("view-dashboard").classList.add("flex");
+    window.scrollTo(0, 0);
+
+    updateCartonBanners();
+    updateChargeFormHelper();
+    renderUsersTable();
+    renderAgentsTable();
+    renderWithdrawalsTable();
+    renderTicketsHistoryTable();
+    renderPrizeGameTabs();
+    syncGameBetInput();
+    renderPrizesConfig();
+    loadCardConfigForm();
+  }
+
+  window.switchTab = function(tab) {
+    if (!TAB_KEYS.includes(tab)) return;
+
+    TAB_KEYS.forEach((s) => {
+      document.getElementById(`section-${s}`)?.classList.add("hidden");
+      const tabEl = document.getElementById(`tab-${s}`);
+      if (tabEl) tabEl.classList.remove("is-active");
+    });
+
+    document.getElementById(`section-${tab}`)?.classList.remove("hidden");
+    const activeTab = document.getElementById(`tab-${tab}`);
+    if (activeTab) {
+      activeTab.classList.add("is-active");
+      activeTab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+    }
+
+    const scrollArea = document.getElementById("admin-scroll-area");
+    if (scrollArea) scrollArea.scrollTop = 0;
+
+    if (tab === "users") renderUsersTable();
+    if (tab === "agents") renderAgentsTable();
+    if (tab === "withdrawals") renderWithdrawalsTable();
+    if (tab === "history-tickets") renderTicketsHistoryTable();
+    if (tab === "prizes") {
+      renderPrizeGameTabs();
+      syncGameBetInput();
+      renderPrizesConfig();
+    }
+    if (tab === "custom-card") loadCardConfigForm();
+  };
+
+  window.togglePasswordVisibility = function(id) {
+    const el = document.getElementById(id);
+    const icon = document.getElementById(`icon-${id}`);
+    if (!el) return;
+    const isPass = el.type === "password";
+    el.type = isPass ? "text" : "password";
+    if (icon) icon.className = isPass ? "fa-solid fa-eye-slash text-xs" : "fa-solid fa-eye text-xs";
+  };
+
+  function filterUsers(query) {
+    const q = (query || "").toLowerCase().trim();
+    if (!q) return [];
+    return Object.keys(usersDB).filter((k) => {
+      const u = usersDB[k];
+      return k.toLowerCase().includes(q) || (u.name && u.name.toLowerCase().includes(q));
+    });
+  }
+
+  window.updateChargeFormHelper = function() {
+    const type = document.getElementById("charge-type-select")?.value;
+    const label = document.getElementById("charge-qty-label");
+    const submitLabel = document.getElementById("charge-submit-label");
+    const qtyInput = document.getElementById("charge-tickets-count");
+    const price = getCartonPriceGs();
+
+    if (type === "canje_saldo") {
+      if (label) label.textContent = `Cartones a Canjear (${formatGs(price)} c/u)`;
+      if (submitLabel) submitLabel.textContent = "Canjear Premios por Cartones";
+      if (qtyInput) qtyInput.value = "1";
+    } else if (type === "carton_remove") {
+      if (label) label.textContent = "Cartones a Quitar";
+      if (submitLabel) submitLabel.textContent = "Quitar Cartones";
+    } else {
+      if (label) label.textContent = "Cantidad de Cartones";
+      if (submitLabel) submitLabel.textContent = "Acreditar Cartones";
+    }
+  };
+
+  window.searchUsersForCharge = function(query) {
+    const dropdown = document.getElementById("charge-search-dropdown");
+    const infoEl = document.getElementById("charge-user-info");
+    window.selectedChargeUserKey = "";
+    infoEl.textContent = "Seleccioná un usuario de la lista.";
+
+    if (!query.trim()) {
+      dropdown.classList.add("hidden");
+      dropdown.innerHTML = "";
+      return;
+    }
+
+    const matches = filterUsers(query);
+    if (!matches.length) {
+      dropdown.classList.add("hidden");
+      infoEl.textContent = "No se encontraron usuarios.";
+      return;
+    }
+
+    dropdown.classList.remove("hidden");
+    dropdown.innerHTML = matches.map((k) => {
+      const u = usersDB[k];
+      return `
+        <div data-user-key="${escapeHtml(k)}" onclick="selectUserForCharge(this.dataset.userKey)" class="p-2.5 hover:bg-amber-50 cursor-pointer flex justify-between items-center transition">
+          <div>
+            <div class="text-xs font-bold text-slate-900">${escapeHtml(u.name)} <span class="text-amber-800 font-mono">(@${escapeHtml(u.username)})</span></div>
+            <div class="text-[9px] text-slate-500 font-bold uppercase">${u.role === "agent" ? "AGENTE" : "CLIENTE"}</div>
+          </div>
+          <div class="text-right text-[10px] tabular-nums">
+            <span class="block text-amber-900 font-black">Cartones: ${Number(u.tickets) || 0}</span>
+            <span class="block text-emerald-700 font-black">Premios: ${formatGs(u.balance)}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  };
+
+  window.selectUserForCharge = function(key) {
+    const u = usersDB[key];
+    if (!u) return;
+    const price = getCartonPriceGs();
+    const maxCanjeCartones = Math.floor((Number(u.balance) || 0) / price);
+    window.selectedChargeUserKey = key;
+    document.getElementById("charge-user-search").value = `${u.name} (@${u.username})`;
+    document.getElementById("charge-search-dropdown").classList.add("hidden");
+    document.getElementById("charge-user-info").innerHTML =
+      `<strong>${escapeHtml(u.name)}</strong> • Cartones: <span class="text-amber-900 font-black">${Number(u.tickets) || 0}</span> • Premios: <span class="text-emerald-700 font-black">${formatGs(u.balance)}</span> (alcanza para <strong>${maxCanjeCartones}</strong> cartones)`;
+  };
+
+  window.handleDirectTicketCharge = async function(e) {
+    e.preventDefault();
+    await initDB();
+
+    const usernameKey = window.selectedChargeUserKey;
+    const typeSelect = document.getElementById("charge-type-select").value;
+    const countInput = parseInt(document.getElementById("charge-tickets-count").value, 10);
+
+    if (!usernameKey || !usersDB[usernameKey]) {
+      showToast("Seleccioná un usuario de la lista", "error");
+      return;
+    }
+    if (Number.isNaN(countInput) || countInput <= 0) {
+      showToast("Ingresá una cantidad válida de cartones", "error");
+      return;
+    }
+
+    const u = usersDB[usernameKey];
+    const currentCartones = Number(u.tickets) || 0;
+    const currentPremios = Number(u.balance) || 0;
+    const cartonPrice = getCartonPriceGs();
+
+    let logType = "CARTÓN +";
+    let logDetail = `${countInput} cartón(es)`;
+
+    if (typeSelect === "carton_remove") {
+      if (countInput > currentCartones) {
+        showToast(`El usuario solo tiene ${currentCartones} cartón(es)`, "error");
+        return;
+      }
+      u.tickets = currentCartones - countInput;
+      logType = "CARTÓN -";
+      logDetail = `-${countInput} cartón(es)`;
+    } else if (typeSelect === "canje_saldo") {
+      const requiredGs = countInput * cartonPrice;
+      if (requiredGs > currentPremios) {
+        showToast(`Premios insuficientes: necesitás ${formatGs(requiredGs)} para ${countInput} cartón(es)`, "error");
+        return;
+      }
+      u.balance = currentPremios - requiredGs;
+      u.tickets = currentCartones + countInput;
+      logType = "CANJE A CARTONES";
+      logDetail = `+${countInput} cartón(es) (-${formatGs(requiredGs)})`;
+    } else {
+      u.tickets = currentCartones + countInput;
+      logType = "CARTÓN +";
+      logDetail = `+${countInput} cartón(es)`;
+    }
+
+    ticketLogsDB.unshift({
+      agent: "ADMINISTRADOR",
+      username: `${u.name} (@${u.username})`,
+      type: logType,
+      detail: logDetail,
+      qty: countInput,
+      date: nowFormatted()
+    });
+
+    await saveToCloud();
+    showToast(`Listo: ${logDetail} para @${u.username}`);
+
+    document.getElementById("charge-user-search").value = "";
+    document.getElementById("charge-tickets-count").value = "1";
+    window.selectedChargeUserKey = "";
+    renderUsersTable();
+    renderAgentsTable();
+    renderTicketsHistoryTable();
+  };
+
+  window.handleCreateUserRole = async function(e, roleType) {
+    e.preventDefault();
+    await initDB();
+
+    const nameEl = document.getElementById(`new-${roleType}-name`);
+    const usernameEl = document.getElementById(`new-${roleType}-username`);
+    const passEl = document.getElementById(`new-${roleType}-pass`);
+
+    const name = nameEl.value.trim();
+    const username = usernameEl.value.trim().toLowerCase();
+    const pass = passEl.value;
+
+    if (!name || !username || !pass) return;
+    if (usersDB[username]) {
+      showToast("Ese usuario ya existe", "error");
+      return;
+    }
+
+    const prefix = roleType === "agent" ? "AGT-" : "CLI-";
+    usersDB[username] = {
+      id: prefix + Math.floor(10000 + Math.random() * 90000),
+      name,
+      username,
+      password: pass,
+      role: roleType,
+      balance: 0,
+      tickets: 0,
+      history: [],
+      createdAt: nowFormatted()
+    };
+
+    await saveToCloud();
+    showToast(`${roleType === "agent" ? "Agente" : "Cliente"} @${username} creado`);
+    nameEl.value = "";
+    usernameEl.value = "";
+    passEl.value = "";
+    renderUsersTable();
+    renderAgentsTable();
+  };
+
+  window.deleteUserAccount = async function(usernameKey) {
+    await initDB();
+    if (!usersDB[usernameKey]) return;
+    if (!confirm(`¿Eliminar la cuenta @${usernameKey}?`)) return;
+
+    delete usersDB[usernameKey];
+    if (window.selectedChargeUserKey === usernameKey) window.selectedChargeUserKey = "";
+    if (window.selectedWithdrawalUserKey === usernameKey) window.selectedWithdrawalUserKey = "";
+
+    await saveToCloud();
+    showToast(`Cuenta @${usernameKey} eliminada`);
+    renderUsersTable();
+    renderAgentsTable();
+  };
+
+  function renderUsersTable() {
+    const tbody = document.getElementById("table-users-body");
+    const cardsContainer = document.getElementById("cards-users-body");
+    const searchFilter = (document.getElementById("client-search-filter")?.value || "").toLowerCase().trim();
+    if (!tbody || !cardsContainer) return;
+
+    const clientKeys = Object.keys(usersDB).filter((k) => {
+      const u = usersDB[k];
+      if (!u || u.role !== "client") return false;
+      if (!searchFilter) return true;
+      return k.toLowerCase().includes(searchFilter) || (u.name && u.name.toLowerCase().includes(searchFilter));
+    });
+
+    if (!clientKeys.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500">No hay clientes registrados.</td></tr>`;
+      cardsContainer.innerHTML = `<div class="text-center text-slate-500 text-xs py-4 col-span-full">No hay clientes registrados.</div>`;
+      return;
+    }
+
+    tbody.innerHTML = clientKeys.map((k) => {
+      const u = usersDB[k];
+      const safeKey = escapeHtml(k);
+      const passId = `pass-client-${safeKey}`;
+      return `
+        <tr class="hover:bg-[#fbf7ed]/60 transition">
+          <td class="p-2.5 font-bold text-slate-900">${escapeHtml(u.name)}<br><span class="text-[10px] text-amber-800 font-mono">${escapeHtml(u.id)}</span></td>
+          <td class="p-2.5">
+            <div class="font-mono text-xs text-slate-900 font-bold">@${escapeHtml(u.username)}</div>
+            <div class="flex items-center gap-1.5 mt-1">
+              <input type="password" id="${passId}" value="${escapeHtml(u.password || "")}" readonly class="bg-transparent text-slate-500 text-xs font-mono w-24 focus:outline-none">
+              <button type="button" onclick="togglePasswordVisibility('${passId}')" class="text-amber-800 hover:text-amber-950 cursor-pointer"><i id="icon-${passId}" class="fa-solid fa-eye text-[10px]"></i></button>
+            </div>
+          </td>
+          <td class="p-2.5 font-black text-emerald-700 tabular-nums">${formatGs(u.balance)}</td>
+          <td class="p-2.5 font-black text-amber-900 tabular-nums">${Number(u.tickets) || 0} cartón(es)</td>
+          <td class="p-2.5 text-center">
+            <div class="flex items-center justify-center gap-1.5">
+              <button type="button" data-user-key="${safeKey}" onclick="quickSelectUserForCharge(this.dataset.userKey)" class="bg-amber-100 hover:bg-amber-200 text-amber-950 px-2.5 py-1 rounded-lg text-[10px] font-extrabold border border-amber-300 transition cursor-pointer whitespace-nowrap">Cartones / Canje</button>
+              <button type="button" data-user-key="${safeKey}" onclick="deleteUserAccount(this.dataset.userKey)" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold border border-rose-200 transition cursor-pointer shrink-0"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    cardsContainer.innerHTML = clientKeys.map((k) => {
+      const u = usersDB[k];
+      const safeKey = escapeHtml(k);
+      return `
+        <div class="bg-white p-3 rounded-xl border border-amber-200 flex flex-col gap-2 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-black text-slate-900">${escapeHtml(u.name)}</div>
+              <div class="text-[10px] text-amber-800 font-mono">@${escapeHtml(u.username)}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-50 text-emerald-800 border border-emerald-300">CLIENTE</span>
+          </div>
+          <div class="flex justify-between items-center text-xs bg-[#fbf7ed] p-2 rounded-lg border border-amber-200/80 tabular-nums">
+            <div><span class="text-[10px] text-slate-500 block">Premios</span><span class="font-black text-emerald-700">${formatGs(u.balance)}</span></div>
+            <div class="text-right"><span class="text-[10px] text-slate-500 block">Cartones</span><span class="font-black text-amber-900">${Number(u.tickets) || 0}</span></div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-user-key="${safeKey}" onclick="quickSelectUserForCharge(this.dataset.userKey)" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-950 py-1.5 rounded-lg text-[10px] font-extrabold border border-amber-300 cursor-pointer">Cartones / Canje</button>
+            <button type="button" data-user-key="${safeKey}" onclick="deleteUserAccount(this.dataset.userKey)" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-3 py-1.5 rounded-lg text-[10px] font-extrabold border border-rose-200 cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderAgentsTable() {
+    const tbody = document.getElementById("table-agents-body");
+    const cardsContainer = document.getElementById("cards-agents-body");
+    if (!tbody || !cardsContainer) return;
+
+    const agentKeys = Object.keys(usersDB).filter((k) => usersDB[k] && usersDB[k].role === "agent");
+    if (!agentKeys.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500">No hay agentes registrados.</td></tr>`;
+      cardsContainer.innerHTML = `<div class="text-center text-slate-500 text-xs py-4 col-span-full">No hay agentes registrados.</div>`;
+      return;
+    }
+
+    tbody.innerHTML = agentKeys.map((k) => {
+      const a = usersDB[k];
+      const safeKey = escapeHtml(k);
+      const passId = `pass-agent-${safeKey}`;
+      return `
+        <tr class="hover:bg-[#fbf7ed]/60 transition">
+          <td class="p-2.5 font-bold text-slate-900">${escapeHtml(a.name)}<br><span class="text-[10px] text-amber-800 font-mono">${escapeHtml(a.id)}</span></td>
+          <td class="p-2.5">
+            <div class="font-mono text-xs text-slate-900 font-bold">@${escapeHtml(a.username)}</div>
+            <div class="flex items-center gap-1.5 mt-1">
+              <input type="password" id="${passId}" value="${escapeHtml(a.password || "")}" readonly class="bg-transparent text-slate-500 text-xs font-mono w-24 focus:outline-none">
+              <button type="button" onclick="togglePasswordVisibility('${passId}')" class="text-amber-800 hover:text-amber-950 cursor-pointer"><i id="icon-${passId}" class="fa-solid fa-eye text-[10px]"></i></button>
+            </div>
+          </td>
+          <td class="p-2.5 font-black text-emerald-700 tabular-nums">${formatGs(a.balance)}</td>
+          <td class="p-2.5 font-black text-amber-900 tabular-nums">${Number(a.tickets) || 0} cartón(es)</td>
+          <td class="p-2.5 text-center">
+            <div class="flex items-center justify-center gap-1.5">
+              <button type="button" data-user-key="${safeKey}" onclick="quickSelectUserForCharge(this.dataset.userKey)" class="bg-amber-100 hover:bg-amber-200 text-amber-950 px-2.5 py-1 rounded-lg text-[10px] font-extrabold border border-amber-300 transition cursor-pointer whitespace-nowrap">Cartones</button>
+              <button type="button" data-user-key="${safeKey}" onclick="deleteUserAccount(this.dataset.userKey)" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold border border-rose-200 transition cursor-pointer shrink-0"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    cardsContainer.innerHTML = agentKeys.map((k) => {
+      const a = usersDB[k];
+      const safeKey = escapeHtml(k);
+      return `
+        <div class="bg-white p-3 rounded-xl border border-amber-200 flex flex-col gap-2 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <div class="text-xs font-black text-slate-900">${escapeHtml(a.name)}</div>
+              <div class="text-[10px] text-amber-800 font-mono">@${escapeHtml(a.username)}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-100 text-amber-900 border border-amber-300">AGENTE</span>
+          </div>
+          <div class="bg-[#fbf7ed] p-2 rounded-lg border border-amber-200/80 text-xs flex justify-between items-center tabular-nums">
+            <div><span class="text-[10px] text-slate-500 block">Premios</span><span class="font-black text-emerald-700">${formatGs(a.balance)}</span></div>
+            <div class="text-right"><span class="text-[10px] text-slate-500 block">Cartones</span><span class="font-black text-amber-900">${Number(a.tickets) || 0}</span></div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-user-key="${safeKey}" onclick="quickSelectUserForCharge(this.dataset.userKey)" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-950 py-1.5 rounded-lg text-[10px] font-extrabold border border-amber-300 cursor-pointer">Cartones</button>
+            <button type="button" data-user-key="${safeKey}" onclick="deleteUserAccount(this.dataset.userKey)" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white px-3 py-1.5 rounded-lg text-[10px] font-extrabold border border-rose-200 cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.quickSelectUserForCharge = function(usernameKey) {
+    switchTab("quick-charge");
+    selectUserForCharge(usernameKey);
+  };
+
+  window.searchUsersForWithdrawal = function(query) {
+    const dropdown = document.getElementById("w-search-dropdown");
+    const preview = document.getElementById("user-balance-preview");
+    window.selectedWithdrawalUserKey = "";
+    preview.textContent = "Premios disponibles: 0 GS";
+
+    if (!query.trim()) {
+      dropdown.classList.add("hidden");
+      dropdown.innerHTML = "";
+      return;
+    }
+
+    const matches = filterUsers(query);
+    if (!matches.length) {
+      dropdown.classList.add("hidden");
+      preview.textContent = "Usuario no encontrado";
+      return;
+    }
+
+    dropdown.classList.remove("hidden");
+    dropdown.innerHTML = matches.map((k) => {
+      const u = usersDB[k];
+      return `
+        <div data-user-key="${escapeHtml(k)}" onclick="selectUserForWithdrawal(this.dataset.userKey)" class="p-2.5 hover:bg-amber-50 cursor-pointer flex justify-between items-center transition">
+          <div>
+            <div class="text-xs font-bold text-slate-900">${escapeHtml(u.name)} <span class="text-amber-800 font-mono">(@${escapeHtml(u.username)})</span></div>
+            <div class="text-[9px] text-slate-500 font-bold uppercase">${escapeHtml(u.role || "CLIENTE")}</div>
+          </div>
+          <div class="text-right text-[10px] font-black text-emerald-700 tabular-nums">${formatGs(u.balance)}</div>
+        </div>
+      `;
+    }).join("");
+  };
+
+  window.selectUserForWithdrawal = function(key) {
+    const u = usersDB[key];
+    if (!u) return;
+    window.selectedWithdrawalUserKey = key;
+    document.getElementById("w-input-user-search").value = `${u.name} (@${u.username})`;
+    document.getElementById("w-search-dropdown").classList.add("hidden");
+    document.getElementById("user-balance-preview").textContent = `Premios disponibles: ${formatGs(u.balance)}`;
+  };
+
+  window.handleAdminDirectWithdrawal = async function(e) {
+    e.preventDefault();
+    await initDB();
+
+    const usernameKey = window.selectedWithdrawalUserKey;
+    const amount = parseInt(document.getElementById("w-input-amount").value, 10);
+    const details = document.getElementById("w-input-details").value.trim();
+
+    if (!usernameKey || !usersDB[usernameKey]) {
+      showToast("Seleccioná un usuario de la lista", "error");
+      return;
+    }
+    if (Number.isNaN(amount) || amount <= 0) {
+      showToast("Ingresá un monto válido", "error");
+      return;
+    }
+
+    const user = usersDB[usernameKey];
+    const currentBalance = Number(user.balance) || 0;
+    if (amount > currentBalance) {
+      showToast(`Premios insuficientes (${formatGs(currentBalance)} disponibles)`, "error");
+      return;
+    }
+
+    user.balance = currentBalance - amount;
+    withdrawalsDB.unshift({
+      username: `${user.name} (@${user.username})`,
+      amount,
+      details,
+      status: "PROCESADO",
+      date: nowFormatted()
+    });
+
+    await saveToCloud();
+    showToast("Retiro procesado");
+    e.target.reset();
+    document.getElementById("user-balance-preview").textContent = "Premios disponibles: 0 GS";
+    window.selectedWithdrawalUserKey = "";
+    renderWithdrawalsTable();
+    renderUsersTable();
+  };
+
+  function renderWithdrawalsTable() {
+    const tbody = document.getElementById("table-withdrawals-body");
+    const cardsContainer = document.getElementById("cards-withdrawals-body");
+    if (!tbody || !cardsContainer) return;
+
+    if (!withdrawalsDB.length) {
+      tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-500">No hay retiros registrados.</td></tr>`;
+      cardsContainer.innerHTML = `<div class="text-center text-slate-500 text-xs py-4">No hay retiros registrados.</div>`;
+      return;
+    }
+
+    tbody.innerHTML = withdrawalsDB.map((w) => `
+      <tr class="hover:bg-[#fbf7ed]/60 transition">
+        <td class="p-2.5 font-bold text-slate-900">${escapeHtml(w.username)}<br><span class="text-[10px] text-slate-500">${escapeHtml(w.date)}</span></td>
+        <td class="p-2.5 font-black text-emerald-700 tabular-nums">${formatGs(w.amount)}</td>
+        <td class="p-2.5 text-slate-700 font-mono text-[11px]">${escapeHtml(w.details)}</td>
+        <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-300">${escapeHtml(w.status)}</span></td>
+      </tr>
+    `).join("");
+
+    cardsContainer.innerHTML = withdrawalsDB.map((w) => `
+      <div class="bg-white p-3 rounded-xl border border-amber-200 flex flex-col gap-2 shadow-sm">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="text-xs font-bold text-slate-900">${escapeHtml(w.username)}</div>
+            <div class="text-[10px] text-slate-500">${escapeHtml(w.date)}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-50 text-emerald-800 border border-emerald-300">${escapeHtml(w.status)}</span>
+        </div>
+        <div class="bg-[#fbf7ed] p-2 rounded-lg text-xs tabular-nums">
+          <div>Monto: <span class="font-black text-emerald-700">${formatGs(w.amount)}</span></div>
+          <div class="text-[10px] text-slate-600 font-mono mt-0.5">${escapeHtml(w.details)}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderTicketsHistoryTable() {
+    const tbody = document.getElementById("table-ticket-logs-body");
+    const cardsContainer = document.getElementById("cards-ticket-logs-body");
+    if (!tbody || !cardsContainer) return;
+
+    const filterVal = (document.getElementById("ticket-log-search")?.value || "").toLowerCase().trim();
+    const filteredLogs = ticketLogsDB.filter((l) => {
+      if (!filterVal) return true;
+      return (l.username && l.username.toLowerCase().includes(filterVal)) ||
+        (l.agent && l.agent.toLowerCase().includes(filterVal));
+    });
+
+    if (!filteredLogs.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500">No hay movimientos registrados.</td></tr>`;
+      cardsContainer.innerHTML = `<div class="text-center text-slate-500 text-xs py-4">No hay movimientos registrados.</div>`;
+      return;
+    }
+
+    tbody.innerHTML = filteredLogs.map((l) => `
+      <tr class="hover:bg-[#fbf7ed]/60 transition">
+        <td class="p-2.5 font-bold text-amber-900">${escapeHtml(l.agent || "ADMIN")}</td>
+        <td class="p-2.5 font-bold text-slate-900">${escapeHtml(l.username)}</td>
+        <td class="p-2.5"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-950 border border-amber-300 whitespace-nowrap">${escapeHtml(l.type)}</span></td>
+        <td class="p-2.5 font-black text-slate-900 tabular-nums">${escapeHtml(l.detail || `${l.qty || 0} cartón(es)`)}</td>
+        <td class="p-2.5 text-slate-500 text-[11px]">${escapeHtml(l.date)}</td>
+      </tr>
+    `).join("");
+
+    cardsContainer.innerHTML = filteredLogs.map((l) => `
+      <div class="bg-white p-3 rounded-xl border border-amber-200 flex flex-col gap-2 shadow-sm">
+        <div class="flex justify-between items-start gap-2">
+          <div class="text-xs font-bold text-slate-900">${escapeHtml(l.username)}</div>
+          <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-100 text-amber-950 border border-amber-300 shrink-0">${escapeHtml(l.type)}</span>
+        </div>
+        <div class="bg-[#fbf7ed] p-2 rounded-lg text-xs flex justify-between items-center tabular-nums">
+          <span class="font-black text-slate-900">${escapeHtml(l.detail || `${l.qty || 0} cartón(es)`)}</span>
+          <span class="text-[9px] text-slate-500">${escapeHtml(l.date)}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderPrizeGameTabs() {
+    const container = document.getElementById("admin-prize-game-tabs");
+    if (!container) return;
+    container.innerHTML = GAME_KEYS.map((k) => {
+      const cfg = gamesConfigDB[k] || {};
+      const label = cfg.shortName || cfg.title || k;
+      const active = k === activePrizeGameKey;
+      return `
+        <button type="button" data-prize-game="${escapeHtml(k)}" onclick="selectPrizeGame(this.dataset.prizeGame)" class="admin-game-pill ${active ? "is-active" : ""}">
+          ${escapeHtml(label)}
+        </button>
+      `;
+    }).join("");
+  }
+
+  function syncGameBetInput() {
+    const betInput = document.getElementById("game-bet-amount");
+    if (betInput) betInput.value = Number(getActiveGame().bet) || getCartonPriceGs();
+  }
+
+  window.handleSaveGameBet = async function() {
+    await initDB();
+    const betVal = parseInt(document.getElementById("game-bet-amount").value, 10);
+    if (Number.isNaN(betVal) || betVal < 100) {
+      showToast("El monto de 1 cartón debe ser de al menos 100 GS", "error");
+      return;
+    }
+
+    const currentGame = getActiveGame();
+    gamesConfigDB[activePrizeGameKey] = { ...currentGame, bet: betVal };
+    cardConfigDB.price = betVal;
+    cardConfigDB.cardValueGs = betVal;
+
+    await saveToCloud();
+    loadCardConfigForm();
+    showToast(`Monto de 1 cartón guardado: ${formatGs(betVal)}`);
+  };
+
+  window.selectPrizeGame = function(key) {
+    if (!gamesConfigDB[key]) return;
+    activePrizeGameKey = key;
+    resetPrizeForm();
+    renderPrizeGameTabs();
+    syncGameBetInput();
+    renderPrizesConfig();
+  };
+
+  window.openEditPrizeModal = function(index) {
+    const list = Array.isArray(getActiveGame().prizes) ? getActiveGame().prizes : [];
+    const p = list[index];
+    if (!p) return;
+
+    document.getElementById("modal-prize-index").value = String(index);
+    document.getElementById("modal-prize-game-label").textContent = getActiveGame().title || getActiveGame().shortName || activePrizeGameKey;
+    document.getElementById("modal-prize-name").value = p.name || p.label || "";
+    document.getElementById("modal-prize-amount").value = Number(p.prize ?? p.amount ?? 0);
+    document.getElementById("modal-prize-val").value = p.val || "";
+    document.getElementById("modal-prize-is-visual").checked = Boolean(p.isVisual);
+
+    const modal = document.getElementById("modal-edit-prize");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  };
+
+  window.closeEditPrizeModal = function() {
+    const modal = document.getElementById("modal-edit-prize");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  };
+
+  function buildPrizeObject({ id, name, amount, val, isVisual }) {
+    const cleanVal = String(val || "").trim();
+    const cleanAmt = Math.max(0, parseInt(amount, 10) || 0);
+    const type = isSafeMediaUrl(cleanVal) ? "image" : (/^fa-[a-z0-9-]+$/i.test(cleanVal) ? "icon" : "emoji");
+    return {
+      id: id || `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      name,
+      label: name,
+      type,
+      val: cleanVal,
+      prize: cleanAmt,
+      amount: cleanAmt,
+      isVisual: Boolean(isVisual)
+    };
+  }
+
+  window.handleModalSavePrize = async function(e) {
+    e.preventDefault();
+    await initDB();
+
+    const idx = parseInt(document.getElementById("modal-prize-index").value, 10);
+    const currentGame = getActiveGame();
+    const list = Array.isArray(currentGame.prizes) ? [...currentGame.prizes] : [];
+    if (idx < 0 || !list[idx]) return;
+
+    list[idx] = buildPrizeObject({
+      id: list[idx].id,
+      name: document.getElementById("modal-prize-name").value.trim(),
+      amount: document.getElementById("modal-prize-amount").value,
+      val: document.getElementById("modal-prize-val").value,
+      isVisual: document.getElementById("modal-prize-is-visual").checked
+    });
+
+    gamesConfigDB[activePrizeGameKey] = { ...currentGame, prizes: list };
+    if (activePrizeGameKey === GAME_KEYS[0]) prizesDB = list;
+
+    await saveToCloud();
+    closeEditPrizeModal();
+    renderPrizesConfig();
+    showToast("Premio actualizado");
+  };
+
+  window.handleSavePrize = async function(e) {
+    e.preventDefault();
+    await initDB();
+
+    const currentGame = getActiveGame();
+    const list = Array.isArray(currentGame.prizes) ? [...currentGame.prizes] : [];
+    list.push(buildPrizeObject({
+      name: document.getElementById("prize-name").value.trim(),
+      amount: document.getElementById("prize-amount").value,
+      val: document.getElementById("prize-val").value,
+      isVisual: document.getElementById("prize-is-visual").checked
+    }));
+
+    gamesConfigDB[activePrizeGameKey] = { ...currentGame, prizes: list };
+    if (activePrizeGameKey === GAME_KEYS[0]) prizesDB = list;
+
+    await saveToCloud();
+    showToast("Premio agregado");
+    resetPrizeForm();
+    renderPrizesConfig();
+  };
+
+  window.resetPrizeForm = function() {
+    document.getElementById("prize-name").value = "";
+    document.getElementById("prize-amount").value = "";
+    document.getElementById("prize-val").value = "";
+    document.getElementById("prize-is-visual").checked = false;
+  };
+
+  function renderPrizesConfig() {
+    const container = document.getElementById("prizes-grid");
+    if (!container) return;
+    const list = Array.isArray(getActiveGame().prizes) ? getActiveGame().prizes : [];
+
+    if (!list.length) {
+      container.innerHTML = `<div class="col-span-full text-center text-slate-500 text-xs py-5">Sin premios configurados en este juego.</div>`;
+      return;
+    }
+
+    container.innerHTML = list.map((p, i) => {
+      const badge = p.isVisual
+        ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-100 text-amber-900 border border-amber-300">VISUAL</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-50 text-emerald-800 border border-emerald-300">GANABLE</span>`;
+
+      return `
+        <div onclick="openEditPrizeModal(${i})" class="bg-white hover:bg-[#fbf7ed] p-3 rounded-2xl border border-amber-200 hover:border-amber-500 transition cursor-pointer flex items-center justify-between gap-2.5 shadow-sm">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${renderPrizePreviewHtml(p)}
+            <div class="min-w-0">
+              <div class="text-xs font-black text-slate-900 truncate">${escapeHtml(p.name || p.label || "")}</div>
+              <div class="text-[11px] font-extrabold text-emerald-700 tabular-nums">${formatGs(p.prize ?? p.amount ?? 0)}</div>
+              <div class="mt-0.5">${badge}</div>
+            </div>
+          </div>
+          <span class="w-7 h-7 rounded-lg bg-[#fbf7ed] text-amber-900 border border-amber-200 flex items-center justify-center text-[10px] shrink-0">
+            <i class="fa-solid fa-pen"></i>
+          </span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderRtpWeightsInputs(weights, baseRtp) {
+    const grid = document.getElementById("rtp-weights-grid");
+    if (!grid) return;
+    grid.innerHTML = GAME_KEYS.map((k, idx) => {
+      const label = gamesConfigDB[k]?.shortName || gamesConfigDB[k]?.title || `Juego ${idx + 1}`;
+      const wVal = clampWeight(weights[k] ?? 1);
+      const pctVal = weightToGameRtp(baseRtp, wVal);
+      return `
+        <div class="bg-[#fbf7ed] p-2.5 rounded-xl border border-amber-300/75 space-y-1.5">
+          <div class="text-[10px] font-black text-amber-950 uppercase truncate">${escapeHtml(label)}</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <div>
+              <label class="block text-[9px] font-bold text-emerald-800 uppercase">RTP %</label>
+              <input type="number" data-rtp-pct-key="${escapeHtml(k)}" step="0.5" min="5" max="99.5" value="${pctVal}" oninput="onGameRtpPctChange('${escapeHtml(k)}', this.value)" class="w-full bg-white border border-amber-300/85 rounded-lg p-1.5 text-xs text-emerald-900 font-black tabular-nums focus:outline-none focus:border-amber-600">
+            </div>
+            <div>
+              <label class="block text-[9px] font-bold text-slate-600 uppercase">Mult (x)</label>
+              <input type="number" data-rtp-key="${escapeHtml(k)}" step="0.05" min="0.25" max="2.5" value="${wVal}" oninput="onGameWeightChange('${escapeHtml(k)}', this.value)" class="w-full bg-white border border-amber-300/85 rounded-lg p-1.5 text-xs text-slate-900 font-bold tabular-nums focus:outline-none focus:border-amber-600">
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    recalculateRtpPreview();
+  }
+
+  window.onGameRtpPctChange = function(key, pctValue) {
+    const baseRtp = clampRtp(document.getElementById("cfg-win-rate")?.value);
+    const w = gameRtpToWeight(pctValue, baseRtp);
+    const multInput = document.querySelector(`[data-rtp-key="${CSS.escape(key)}"]`);
+    if (multInput) multInput.value = String(w);
+    recalculateRtpPreview();
+  };
+
+  window.onGameWeightChange = function(key, weightValue) {
+    const baseRtp = clampRtp(document.getElementById("cfg-win-rate")?.value);
+    const w = clampWeight(weightValue);
+    const pct = weightToGameRtp(baseRtp, w);
+    const pctInput = document.querySelector(`[data-rtp-pct-key="${CSS.escape(key)}"]`);
+    if (pctInput) pctInput.value = String(pct);
+    recalculateRtpPreview();
+  };
+
+  window.recalculateRtpPreview = function() {
+    const baseRtp = clampRtp(document.getElementById("cfg-win-rate")?.value);
+    let sumPct = 0;
+    let count = 0;
+
+    GAME_KEYS.forEach((k) => {
+      const multInput = document.querySelector(`[data-rtp-key="${CSS.escape(k)}"]`);
+      const pctInput = document.querySelector(`[data-rtp-pct-key="${CSS.escape(k)}"]`);
+      const w = clampWeight(multInput ? multInput.value : 1);
+      const pct = weightToGameRtp(baseRtp, w);
+      if (pctInput && document.activeElement !== pctInput) {
+        pctInput.value = String(pct);
+      }
+      sumPct += pct;
+      count += 1;
+    });
+
+    const avgPct = count > 0 ? (Math.round((sumPct / count) * 10) / 10) : baseRtp;
+    const summaryEl = document.getElementById("rtp-effective-summary");
+    if (summaryEl) {
+      summaryEl.textContent = `RTP Global: ${baseRtp}% • Promedio Juegos: ${avgPct}%`;
+    }
+  };
+
+  function loadCardConfigForm() {
+    const rtp = normalizeRtpConfig(rtpConfigDB, cardConfigDB.winRate);
+    document.getElementById("cfg-price").value = getCartonPriceGs();
+    document.getElementById("cfg-win-rate").value = rtp.targetRtp;
+    document.getElementById("cfg-rtp-mode").value = rtp.mode;
+    renderRtpWeightsInputs(rtp.gameWeights, rtp.targetRtp);
+  }
+
+  window.handleSaveCardConfig = async function(e) {
+    e.preventDefault();
+    await initDB();
+
+    const priceVal = Math.max(100, parseInt(document.getElementById("cfg-price").value, 10) || 2500);
+    const weights = {};
+    document.querySelectorAll("[data-rtp-key]").forEach((input) => {
+      const k = input.getAttribute("data-rtp-key");
+      if (k) weights[k] = clampWeight(input.value);
+    });
+
+    rtpConfigDB = normalizeRtpConfig({
+      targetRtp: document.getElementById("cfg-win-rate").value,
+      mode: document.getElementById("cfg-rtp-mode").value,
+      gameWeights: weights
+    });
+
+    GAME_KEYS.forEach((k) => {
+      if (gamesConfigDB[k]) gamesConfigDB[k].bet = priceVal;
+    });
+
+    cardConfigDB = {
+      ...cardConfigDB,
+      price: priceVal,
+      cardValueGs: priceVal,
+      winRate: rtpConfigDB.targetRtp,
+      rtpConfig: rtpConfigDB
+    };
+
+    await saveToCloud();
+    syncGameBetInput();
+    loadCardConfigForm();
+    showToast(`Configuración guardada • Cartón ${formatGs(priceVal)} • RTP ${rtpConfigDB.targetRtp}%`);
+  };
+
+  function showToast(msg, type = "success") {
+    const toast = document.getElementById("toast");
+    const toastMsg = document.getElementById("toast-msg");
+    if (!toast || !toastMsg) return;
+    toastMsg.textContent = String(msg ?? "");
+    toast.classList.toggle("border-rose-500", type === "error");
+    toast.classList.toggle("text-rose-800", type === "error");
+    toast.classList.remove("opacity-0", "pointer-events-none");
+    toast.classList.add("opacity-100");
+    clearTimeout(window._adminToastTimer);
+    window._adminToastTimer = setTimeout(() => {
+      toast.classList.remove("opacity-100");
+      toast.classList.add("opacity-0", "pointer-events-none");
+    }, 2500);
+  }
+
+  window.onload = checkAdminAuth;
+</script>
+</body>
+</html>
